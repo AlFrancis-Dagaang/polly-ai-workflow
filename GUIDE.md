@@ -72,6 +72,18 @@ Outside polly, `/lesson`, `/best-practice` and `/spike` ask once where notes go 
 |---|---|
 | `/next-session` | Session getting long? Checks git, then prints a short prompt (done, decisions, state, bugs, what's left). Run `/clear`, paste it. Writes no file. For a stuck debug session use `claude-mem:handoff` instead |
 
+## Subagents (any repo)
+
+Stack-agnostic: each reads the repo's CLAUDE.md, lessons and arch doc, then works in that stack. Implementers work only from an approved plan and never commit. Ask for one by name, e.g. "use the backend agent for T-03".
+
+| Agent | Use |
+|---|---|
+| `frontend` | Components, state, data fetching, a11y, client tests |
+| `ui` | Layout, hierarchy, responsive; uses `/ux-laws`, `/table-fixes` and the mock |
+| `backend` | APIs, data, auth, validation, server tests |
+| `fullstack` | A task that crosses both sides, or a small repo |
+| `ai-automation-researcher` | Read-only, web-enabled: compares AI and automation options and returns a sourced recommendation in chat |
+
 ## Optional
 
 | Skill | Use |

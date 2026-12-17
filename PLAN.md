@@ -16,6 +16,7 @@ the daVinci boilerplate (knowledge base, lessons loop, research before new thing
 | Tooling | pnpm, Vitest (Playwright only when a task needs e2e), deploy to Vercel. /scaffold pins exact versions. |
 | Evaluate vs plan | Merged into **/plan-task**: evaluate, stop if a question blocks, else plan, then stop for approval. `/evaluate` stays optional. Applies everywhere, work repos too. |
 | Build loop | **My existing EPAV commands** (`apply`, `evaluate`, `next`, `plan-task`, `validate`), moved into `global/commands/`. Not rewritten as skills. Polly projects wire them up through the template CLAUDE.md "Workflow" section. |
+| Subagents | **`global/agents/`**: frontend, ui, backend, fullstack, ai-automation-researcher. By role, not stack: each detects the repo's stack. Implementers need an approved plan and never commit; the researcher is read-only and answers in chat. Linked by install.sh into `~/.claude/agents/`. |
 | Code review | **Built-in `/code-review`**, no custom agent. `/validate` checks acceptance criteria and lessons/project rules; /code-review hunts bugs. Revisit in /retro if reviews miss repo-specific issues. |
 | Stage hook | **SessionStart only.** It prints a short stage summary once per session. No per-prompt injection. |
 | Commands vs skills | New lifecycle steps are **skills** in `global/skills/` (Claude Code docs prefer skills for new work), with `disable-model-invocation: true` so they only run when typed. EPAV stays as commands. |
@@ -137,6 +138,7 @@ polly-ai-workflow/
 - **Global CLAUDE.md:** the graphify section is carried into global/CLAUDE.md. Back up the old file, then symlink.
 - **Commands:** `global/commands/*.md` are owned by this repo. Back up the existing file in `~/.claude/commands/`, then symlink.
 - **Skills:** symlink each `global/skills/<name>` on its own, not the whole skills/ folder, so `synced/` stays where it is. `graphify` is a copy in `global/skills/` like the rest. An existing skill of the same name is skipped, never replaced.
+- **Agents:** symlink each `global/agents/*.md` into `~/.claude/agents/`. Existing files of the same name are skipped, never replaced.
 - **Hooks:** symlink `global/hooks/stage.sh`. Merge the SessionStart entry into ~/.claude/settings.json with `python3` (no jq dependency) and don't touch the other keys.
 - **PATH:** symlink `bin/polly` into `~/.local/bin/` (and warn if that dir isn't on PATH in ~/.zshrc or ~/.bashrc, whichever matches $SHELL).
 - `CLAUDE_HOME` / `LOCAL_BIN` env vars override the targets, for sandbox tests.

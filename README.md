@@ -122,6 +122,7 @@ bin/polly          new project (polly <name> [dir]), polly adopt
 global/CLAUDE.md   loaded in every session: principles, defaults, lifecycle
 global/commands/   EPAV build loop
 global/skills/     one folder per skill
+global/agents/     subagents: frontend, ui, backend, fullstack, ai-automation-researcher
 global/hooks/      stage.sh: SessionStart stage line for polly projects
 template/          copied into each new project
 install.sh         links all of the above into ~/.claude/

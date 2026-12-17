@@ -71,6 +71,12 @@ for d in "$repo"/global/skills/*/; do
   link "$d" "$claude_home/skills/$(basename "$d")"
 done
 
+echo "Agents"
+for f in "$repo"/global/agents/*.md; do
+  [ -f "$f" ] || continue
+  link "$f" "$claude_home/agents/$(basename "$f")"
+done
+
 echo "Hooks"
 hook=$claude_home/hooks/stage.sh
 link "$repo/global/hooks/stage.sh" "$hook"
